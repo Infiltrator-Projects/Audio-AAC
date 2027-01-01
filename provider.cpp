@@ -2,8 +2,8 @@
 #include <infiltratr/file_providers_v1.h>
 
 namespace {
-// Only the test record belongs to this sample. Never claim a real AAC file.
-constexpr char signature[] = "sample-audio-aac\n";
+// Accept only the private test record until the file decoder is implemented.
+constexpr char signature[] = "audio-aac\n";
 constexpr size_t prefix = sizeof signature - 1;
 
 int32_t probe(const InfiltratrFileSourceV1 *source)
@@ -74,8 +74,8 @@ constexpr InfiltratrAudioProviderV1 make_table()
     InfiltratrAudioProviderV1 api{};
     api.struct_size = sizeof api;
     api.abi_version = INFILTRATR_AUDIO_PROVIDER_ABI;
-    api.id = "sample-audio-aac";
-    api.name = "AAC sample";
+    api.id = "audio-aac";
+    api.name = "AAC";
     api.extensions = "";
     api.probe = probe;
     api.open = open_reader;

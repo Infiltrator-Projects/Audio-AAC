@@ -6,7 +6,7 @@ export LC_ALL=C
 cd "$(dirname "$0")/.."
 readonly pkg=infiltrator-audio-aac version=$(<VERSION)
 readonly directory='/System/Resources/DataTypes/Audio'
-readonly target="$directory/sample-audio-aac.so"
+readonly target="$directory/audio-aac.so"
 portable="dist/${pkg}_${version}_amd64.deb"
 run="dist/audio-aac-$version-native-installer.run"
 work=$(mktemp -d)
