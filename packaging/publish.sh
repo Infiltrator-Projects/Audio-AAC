@@ -31,7 +31,7 @@ if gh release view "$tag" --json isDraft > /dev/null 2>&1; then
 else
     gh release create "$tag" "dist/$run" "dist/$deb" --target "$GITHUB_SHA" --draft \
         --title "Audio-AAC $version" \
-        --notes 'The Debian package is audio-aac. Both installers place audio-aac.so in the existing folder. The native installer reports missing build tools without installing other packages. The provider still accepts test records only.'
+        --notes 'The Debian package is audio-aac. Both installers install /System/Libraries/Audio/AAC.so. The native installer reports missing build tools without installing other packages. The provider still accepts test records only.'
 fi
 verify draft
 gh release edit "$tag" --draft=false --latest
